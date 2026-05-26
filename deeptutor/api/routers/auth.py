@@ -367,7 +367,7 @@ async def login(body: LoginRequest, response: Response) -> dict:
 @router.post("/logout")
 async def logout(response: Response) -> dict:
     """Clear the JWT cookie."""
-    response.delete_cookie(key=_COOKIE_NAME, samesite=_SAMESITE)
+    response.delete_cookie(key=_COOKIE_NAME, samesite=_SAMESITE, secure=_SECURE)
     return {"ok": True}
 
 
